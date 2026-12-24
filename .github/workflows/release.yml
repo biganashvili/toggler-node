@@ -38,6 +38,9 @@ jobs:
       - name: Publish
         if: github.event_name == 'push'
         run: npm publish --access public
+      # npm refuses even a dry run of a version it has, so this uses a throwaway one.
       - name: Dry run
         if: github.event_name == 'workflow_dispatch'
-        run: npm publish --access public --dry-run
+        run: |
+          npm version --no-git-tag-version "$(node -p 'require("./package.json").version')-dryrun.$GITHUB_RUN_NUMBER"
+          npm publish --access public --tag dry-run --dry-run
