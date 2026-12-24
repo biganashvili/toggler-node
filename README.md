@@ -136,6 +136,15 @@ npm run typecheck
 npm run build       # dist/
 ```
 
+## Releasing
+
+```sh
+npm version patch        # or minor/major: updates package.json, commits and tags
+git push --follow-tags   # the Release workflow tests and publishes to npm
+```
+
+The workflow publishes through npm trusted publishing, so it needs no token. Each version carries a provenance statement linking it to the workflow run that built it. To test the workflow without publishing, run it by hand from the Actions tab: that does a dry run.
+
 ## Conformance
 
 The provider passes the Toggler conformance suite in CI (`.github/workflows/ci.yml`). To run the suite locally against the test adapter:
