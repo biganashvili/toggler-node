@@ -1,0 +1,48 @@
+{
+  "name": "@biganashvili/toggler-node",
+  "version": "0.1.0",
+  "description": "Toggler OpenFeature provider for Node",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/biganashvili/toggler-node.git"
+  },
+  "keywords": [
+    "openfeature",
+    "feature-flags",
+    "toggler",
+    "provider"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "adapter": "tsx conformance/adapter.ts",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@openfeature/server-sdk": "^1.17.0"
+  },
+  "devDependencies": {
+    "@openfeature/server-sdk": "^1.23.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "types": "./dist/index.d.ts"
+}
